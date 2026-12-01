@@ -1,0 +1,11 @@
+model,seed,split,params,fit_seconds,accuracy,macro_f1
+Texture features → logistic regression,0,val,{'C': 1},0.07501912117004395,0.9833333333333333,0.9832915622389308
+Texture features → logistic regression,0,test,{'C': 1},0.07501912117004395,0.9861111111111112,0.9860985587847878
+Texture features → SVM (RBF),0,val,"{'C': 1000, 'gamma': 0.003}",0.012678861618041992,0.9944444444444445,0.9944429008057795
+Texture features → SVM (RBF),0,test,"{'C': 1000, 'gamma': 0.003}",0.012678861618041992,0.9888888888888889,0.9888858016115588
+Texture features → random forest,0,val,"{'max_features': 'sqrt', 'min_samples_leaf': 1}",1.0671007633209229,0.9722222222222222,0.9722161050988269
+Texture features → random forest,0,test,"{'max_features': 'sqrt', 'min_samples_leaf': 1}",1.0671007633209229,0.975,0.9749982637683173
+Texture features → random forest,1,val,"{'max_features': 'sqrt', 'min_samples_leaf': 1}",1.0125045776367188,0.9694444444444444,0.9694182024628432
+Texture features → random forest,1,test,"{'max_features': 'sqrt', 'min_samples_leaf': 1}",1.0125045776367188,0.9722222222222222,0.972214504028897
+Texture features → random forest,2,val,"{'max_features': 0.2, 'min_samples_leaf': 1}",1.112182855606079,0.9722222222222222,0.9721959802406211
+Texture features → random forest,2,test,"{'max_features': 0.2, 'min_samples_leaf': 1}",1.112182855606079,0.9722222222222222,0.972128658625985

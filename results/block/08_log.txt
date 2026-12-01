@@ -1,0 +1,23 @@
+SteelDefectX: removed 600 NEU copies, testing on 1208 images
+GC10 inclusion                495
+GC10 rolled pit                50
+S3D bright scratch            129
+S3D dark scratch              334
+S3D iron scale compression    200
+
+accuracy per group (mean over seeds; 6-way prediction):
+group                                                             GC10 inclusion  GC10 rolled pit  S3D bright scratch  S3D dark scratch  S3D iron scale compression
+model                                    variant                                                                                                                   
+Small CNN                                as is                              85.1             10.0                81.4               0.0                         0.3
+                                         dark scratches inverted             NaN              NaN                 NaN              19.2                         NaN
+Small CNN + photometric aug.             as is                              88.0              5.3                85.3               0.4                         2.7
+                                         dark scratches inverted             NaN              NaN                 NaN              39.4                         NaN
+Small CNN + photometric + inversion aug. as is                              87.0              4.0                64.3               8.2                         2.8
+                                         dark scratches inverted             NaN              NaN                 NaN              10.3                         NaN
+ResNet-18 fine-tuned                     as is                              89.7              6.7                97.9               6.5                         0.2
+                                         dark scratches inverted             NaN              NaN                 NaN              77.6                         NaN
+Frozen ResNet-18 + logistic regression   k = 0                              69.5              0.0                84.5              44.0                         7.0
+                                         k = 5                              86.9             23.7                93.3              90.1                        65.0
+                                         k = 10                             89.8             33.3                97.8              95.5                        62.3
+                                         k = 25                             92.4             61.3                96.8              98.3                        79.8
+figures written

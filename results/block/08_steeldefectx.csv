@@ -1,0 +1,123 @@
+model,seed,variant,group,accuracy
+Small CNN,0,as is,GC10 inclusion,0.8525252525252526
+Small CNN,0,as is,GC10 rolled pit,0.1
+Small CNN,0,as is,S3D bright scratch,0.8217054263565892
+Small CNN,0,as is,S3D dark scratch,0.0
+Small CNN,0,as is,S3D iron scale compression,0.0
+Small CNN,0,dark scratches inverted,S3D dark scratch,0.17964071856287425
+Small CNN,1,as is,GC10 inclusion,0.8383838383838383
+Small CNN,1,as is,GC10 rolled pit,0.12
+Small CNN,1,as is,S3D bright scratch,0.813953488372093
+Small CNN,1,as is,S3D dark scratch,0.0
+Small CNN,1,as is,S3D iron scale compression,0.005
+Small CNN,1,dark scratches inverted,S3D dark scratch,0.2245508982035928
+Small CNN,2,as is,GC10 inclusion,0.8626262626262626
+Small CNN,2,as is,GC10 rolled pit,0.08
+Small CNN,2,as is,S3D bright scratch,0.8062015503875969
+Small CNN,2,as is,S3D dark scratch,0.0
+Small CNN,2,as is,S3D iron scale compression,0.005
+Small CNN,2,dark scratches inverted,S3D dark scratch,0.17065868263473055
+Small CNN + photometric aug.,0,as is,GC10 inclusion,0.8828282828282829
+Small CNN + photometric aug.,0,as is,GC10 rolled pit,0.04
+Small CNN + photometric aug.,0,as is,S3D bright scratch,0.8604651162790697
+Small CNN + photometric aug.,0,as is,S3D dark scratch,0.0029940119760479044
+Small CNN + photometric aug.,0,as is,S3D iron scale compression,0.015
+Small CNN + photometric aug.,0,dark scratches inverted,S3D dark scratch,0.5748502994011976
+Small CNN + photometric aug.,1,as is,GC10 inclusion,0.8868686868686869
+Small CNN + photometric aug.,1,as is,GC10 rolled pit,0.02
+Small CNN + photometric aug.,1,as is,S3D bright scratch,0.8449612403100775
+Small CNN + photometric aug.,1,as is,S3D dark scratch,0.008982035928143712
+Small CNN + photometric aug.,1,as is,S3D iron scale compression,0.06
+Small CNN + photometric aug.,1,dark scratches inverted,S3D dark scratch,0.3383233532934132
+Small CNN + photometric aug.,2,as is,GC10 inclusion,0.8707070707070707
+Small CNN + photometric aug.,2,as is,GC10 rolled pit,0.1
+Small CNN + photometric aug.,2,as is,S3D bright scratch,0.8527131782945736
+Small CNN + photometric aug.,2,as is,S3D dark scratch,0.0
+Small CNN + photometric aug.,2,as is,S3D iron scale compression,0.005
+Small CNN + photometric aug.,2,dark scratches inverted,S3D dark scratch,0.2694610778443114
+Small CNN + photometric + inversion aug.,0,as is,GC10 inclusion,0.8848484848484849
+Small CNN + photometric + inversion aug.,0,as is,GC10 rolled pit,0.04
+Small CNN + photometric + inversion aug.,0,as is,S3D bright scratch,0.6356589147286822
+Small CNN + photometric + inversion aug.,0,as is,S3D dark scratch,0.0718562874251497
+Small CNN + photometric + inversion aug.,0,as is,S3D iron scale compression,0.065
+Small CNN + photometric + inversion aug.,0,dark scratches inverted,S3D dark scratch,0.1467065868263473
+Small CNN + photometric + inversion aug.,1,as is,GC10 inclusion,0.8646464646464647
+Small CNN + photometric + inversion aug.,1,as is,GC10 rolled pit,0.06
+Small CNN + photometric + inversion aug.,1,as is,S3D bright scratch,0.6046511627906976
+Small CNN + photometric + inversion aug.,1,as is,S3D dark scratch,0.03592814371257485
+Small CNN + photometric + inversion aug.,1,as is,S3D iron scale compression,0.01
+Small CNN + photometric + inversion aug.,1,dark scratches inverted,S3D dark scratch,0.041916167664670656
+Small CNN + photometric + inversion aug.,2,as is,GC10 inclusion,0.8606060606060606
+Small CNN + photometric + inversion aug.,2,as is,GC10 rolled pit,0.02
+Small CNN + photometric + inversion aug.,2,as is,S3D bright scratch,0.689922480620155
+Small CNN + photometric + inversion aug.,2,as is,S3D dark scratch,0.1377245508982036
+Small CNN + photometric + inversion aug.,2,as is,S3D iron scale compression,0.01
+Small CNN + photometric + inversion aug.,2,dark scratches inverted,S3D dark scratch,0.11976047904191617
+ResNet-18 fine-tuned,0,as is,GC10 inclusion,0.8686868686868687
+ResNet-18 fine-tuned,0,as is,GC10 rolled pit,0.08
+ResNet-18 fine-tuned,0,as is,S3D bright scratch,0.9922480620155039
+ResNet-18 fine-tuned,0,as is,S3D dark scratch,0.0718562874251497
+ResNet-18 fine-tuned,0,as is,S3D iron scale compression,0.0
+ResNet-18 fine-tuned,0,dark scratches inverted,S3D dark scratch,0.7574850299401198
+ResNet-18 fine-tuned,1,as is,GC10 inclusion,0.901010101010101
+ResNet-18 fine-tuned,1,as is,GC10 rolled pit,0.06
+ResNet-18 fine-tuned,1,as is,S3D bright scratch,0.9612403100775194
+ResNet-18 fine-tuned,1,as is,S3D dark scratch,0.10778443113772455
+ResNet-18 fine-tuned,1,as is,S3D iron scale compression,0.005
+ResNet-18 fine-tuned,1,dark scratches inverted,S3D dark scratch,0.6167664670658682
+ResNet-18 fine-tuned,2,as is,GC10 inclusion,0.9212121212121213
+ResNet-18 fine-tuned,2,as is,GC10 rolled pit,0.06
+ResNet-18 fine-tuned,2,as is,S3D bright scratch,0.9844961240310077
+ResNet-18 fine-tuned,2,as is,S3D dark scratch,0.014970059880239521
+ResNet-18 fine-tuned,2,as is,S3D iron scale compression,0.0
+ResNet-18 fine-tuned,2,dark scratches inverted,S3D dark scratch,0.9550898203592815
+Frozen ResNet-18 + logistic regression,0,k = 0,GC10 inclusion,0.694949494949495
+Frozen ResNet-18 + logistic regression,0,k = 0,GC10 rolled pit,0.0
+Frozen ResNet-18 + logistic regression,0,k = 0,S3D bright scratch,0.8449612403100775
+Frozen ResNet-18 + logistic regression,0,k = 0,S3D dark scratch,0.44011976047904194
+Frozen ResNet-18 + logistic regression,0,k = 0,S3D iron scale compression,0.07
+Frozen ResNet-18 + logistic regression,0,k = 5,GC10 inclusion,0.9285714285714286
+Frozen ResNet-18 + logistic regression,0,k = 5,GC10 rolled pit,0.17777777777777778
+Frozen ResNet-18 + logistic regression,0,k = 5,S3D bright scratch,0.9354838709677419
+Frozen ResNet-18 + logistic regression,0,k = 5,S3D dark scratch,0.9604863221884499
+Frozen ResNet-18 + logistic regression,0,k = 5,S3D iron scale compression,0.717948717948718
+Frozen ResNet-18 + logistic regression,1,k = 5,GC10 inclusion,0.7857142857142857
+Frozen ResNet-18 + logistic regression,1,k = 5,GC10 rolled pit,0.3111111111111111
+Frozen ResNet-18 + logistic regression,1,k = 5,S3D bright scratch,0.9354838709677419
+Frozen ResNet-18 + logistic regression,1,k = 5,S3D dark scratch,0.9118541033434651
+Frozen ResNet-18 + logistic regression,1,k = 5,S3D iron scale compression,0.7333333333333333
+Frozen ResNet-18 + logistic regression,2,k = 5,GC10 inclusion,0.8938775510204081
+Frozen ResNet-18 + logistic regression,2,k = 5,GC10 rolled pit,0.2222222222222222
+Frozen ResNet-18 + logistic regression,2,k = 5,S3D bright scratch,0.9274193548387096
+Frozen ResNet-18 + logistic regression,2,k = 5,S3D dark scratch,0.8297872340425532
+Frozen ResNet-18 + logistic regression,2,k = 5,S3D iron scale compression,0.49743589743589745
+Frozen ResNet-18 + logistic regression,0,k = 10,GC10 inclusion,0.9154639175257732
+Frozen ResNet-18 + logistic regression,0,k = 10,GC10 rolled pit,0.375
+Frozen ResNet-18 + logistic regression,0,k = 10,S3D bright scratch,0.9831932773109243
+Frozen ResNet-18 + logistic regression,0,k = 10,S3D dark scratch,0.9567901234567902
+Frozen ResNet-18 + logistic regression,0,k = 10,S3D iron scale compression,0.5684210526315789
+Frozen ResNet-18 + logistic regression,1,k = 10,GC10 inclusion,0.8927835051546392
+Frozen ResNet-18 + logistic regression,1,k = 10,GC10 rolled pit,0.3
+Frozen ResNet-18 + logistic regression,1,k = 10,S3D bright scratch,0.9915966386554622
+Frozen ResNet-18 + logistic regression,1,k = 10,S3D dark scratch,0.9382716049382716
+Frozen ResNet-18 + logistic regression,1,k = 10,S3D iron scale compression,0.6526315789473685
+Frozen ResNet-18 + logistic regression,2,k = 10,GC10 inclusion,0.8845360824742268
+Frozen ResNet-18 + logistic regression,2,k = 10,GC10 rolled pit,0.325
+Frozen ResNet-18 + logistic regression,2,k = 10,S3D bright scratch,0.957983193277311
+Frozen ResNet-18 + logistic regression,2,k = 10,S3D dark scratch,0.9691358024691358
+Frozen ResNet-18 + logistic regression,2,k = 10,S3D iron scale compression,0.6473684210526316
+Frozen ResNet-18 + logistic regression,0,k = 25,GC10 inclusion,0.9319148936170213
+Frozen ResNet-18 + logistic regression,0,k = 25,GC10 rolled pit,0.56
+Frozen ResNet-18 + logistic regression,0,k = 25,S3D bright scratch,0.9903846153846154
+Frozen ResNet-18 + logistic regression,0,k = 25,S3D dark scratch,0.9870550161812298
+Frozen ResNet-18 + logistic regression,0,k = 25,S3D iron scale compression,0.8742857142857143
+Frozen ResNet-18 + logistic regression,1,k = 25,GC10 inclusion,0.925531914893617
+Frozen ResNet-18 + logistic regression,1,k = 25,GC10 rolled pit,0.68
+Frozen ResNet-18 + logistic regression,1,k = 25,S3D bright scratch,0.9519230769230769
+Frozen ResNet-18 + logistic regression,1,k = 25,S3D dark scratch,0.9805825242718447
+Frozen ResNet-18 + logistic regression,1,k = 25,S3D iron scale compression,0.7371428571428571
+Frozen ResNet-18 + logistic regression,2,k = 25,GC10 inclusion,0.9148936170212766
+Frozen ResNet-18 + logistic regression,2,k = 25,GC10 rolled pit,0.6
+Frozen ResNet-18 + logistic regression,2,k = 25,S3D bright scratch,0.9615384615384616
+Frozen ResNet-18 + logistic regression,2,k = 25,S3D dark scratch,0.9805825242718447
+Frozen ResNet-18 + logistic regression,2,k = 25,S3D iron scale compression,0.7828571428571428

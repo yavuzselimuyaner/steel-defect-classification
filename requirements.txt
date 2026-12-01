@@ -2,6 +2,7 @@ numpy
 pandas
 pillow
 scikit-learn
+scikit-image
 matplotlib
 torch
 torchvision

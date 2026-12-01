@@ -5,11 +5,12 @@ training image in the feature space of an ImageNet ResNet-18 (cosine similarity)
 the nearest pairs are shown so they can be inspected by eye.
 """
 import numpy as np
+import pandas as pd
 import torch
 
-from defect.data import FIGURES, RESULTS
+from defect.data import BLOCK, CLASSES, FIGURES, RESULTS
 from defect.models import ResNet18Gray
-from defect.plots import INK_2, plt, save
+from defect.plots import BLUE, INK_2, MUTED, ORANGE, plt, save
 from defect.train import load_tensors, normalize
 
 torch.set_num_threads(6)
@@ -17,10 +18,50 @@ data, mean, std = load_tensors()
 model = ResNet18Gray().eval()
 feats = {}
 with torch.no_grad():
-    for split in ("train", "test"):
+    for split in ("train", "val", "test"):
         x = data[split][0]
         f = torch.cat([model.features(normalize(x[i:i + 64], mean, std)) for i in range(0, len(x), 64)])
         feats[split] = torch.nn.functional.normalize(f, dim=1).numpy()
+
+# Empirical justification for the block split: NEU-DET provides no coil/production-block metadata,
+# so we check whether consecutive filename numbers within a class are more similar than distant ones.
+all_df = pd.concat([data[s][2] for s in ("train", "val", "test")], ignore_index=True)
+all_f = np.concatenate([feats[s] for s in ("train", "val", "test")], axis=0)
+all_df["idx_num"] = all_df["file"].str.extract(r"_(\d+)\.jpg")[0].astype(int)
+lag_sims = {d: [] for d in range(1, 51)}
+far_sims = []
+for cls in CLASSES:
+    sub = all_df[all_df["cls"] == cls].sort_values("idx_num")
+    f_cls = all_f[sub.index.to_numpy()]
+    nums = sub["idx_num"].to_numpy()
+    S = f_cls @ f_cls.T
+    diff = np.abs(nums[:, None] - nums[None, :])
+    iu = np.triu_indices(len(nums), k=1)
+    d_vals, s_vals = diff[iu], S[iu]
+    for d in lag_sims:
+        m = d_vals == d
+        if m.any():
+            lag_sims[d].append(s_vals[m])
+    far_sims.append(s_vals[d_vals > 50])
+lag_rows = [{"lag": d, "mean_cosine": float(np.concatenate(v).mean())} for d, v in lag_sims.items()]
+far_mean = float(np.concatenate(far_sims).mean())
+lag_df = pd.DataFrame(lag_rows)
+lag_df.to_csv(RESULTS / "02b_lag_similarity.csv", index=False)
+print("Within-class cosine similarity vs. filename index gap (proxy for sequential strip frames):")
+for d in (1, 2, 5, 10, 20, 30):
+    print(f"  gap = {d:2d}: {lag_df.loc[lag_df['lag'] == d, 'mean_cosine'].item():.3f}")
+print(f"  gap > 50 (baseline): {far_mean:.3f}\n")
+
+fig, ax = plt.subplots(figsize=(7.2, 3.3))
+ax.plot(lag_df["lag"], lag_df["mean_cosine"], color=BLUE, label="Within-class mean cosine similarity")
+ax.axhline(far_mean, color=MUTED, ls="--", lw=1.2, label=f"Distant pairs (gap > 50): {far_mean:.3f}")
+ax.axvline(BLOCK, color=ORANGE, ls=":", lw=1.5, label=f"Block size = {BLOCK}")
+ax.set_xlabel("Filename index difference within the same class")
+ax.set_ylabel("ResNet-18 cosine similarity")
+ax.set_title("Consecutive NEU-DET image numbers are near-duplicate strip frames", loc="left")
+ax.legend(fontsize=8.5)
+FIGURES.mkdir(parents=True, exist_ok=True)
+save(fig, FIGURES / "02b_lag_similarity.png")
 
 sim_test = feats["test"] @ feats["train"].T            # test vs train
 sim_train = feats["train"] @ feats["train"].T          # train vs train, as a reference
